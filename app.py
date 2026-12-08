@@ -2,7 +2,6 @@ import requests
 import streamlit as st
 
 API_BASE = "http://127.0.0.1:8000"
-
 st.set_page_config(page_title="FinReg RAG Compliance & Audit Engine", layout="wide")
 st.title("FinReg RAG Compliance & Audit Engine")
 st.caption("Deterministic Regulatory Audit Engine | Qdrant + FlashRank + Pydantic v2 + SQLite Audit Trail")

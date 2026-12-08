@@ -20,4 +20,4 @@ if __name__ == "__main__":
         reasoning="No circular in the database mentions crypto lending rules.",
         citations=[]
     )
-    print(sample.model_dump_json(indent=2))
+    print(sample.model_dump_json(indent=2)) 

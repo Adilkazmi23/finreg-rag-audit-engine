@@ -6,7 +6,8 @@ from groq import Groq
 from qdrant_client import QdrantClient
 from schemas import AuditVerdict
 
-load_dotenv()
+
+load_dotenv() # Load environment variables from .env file, allowing overrides
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 COLLECTION = "finreg_circulars"
@@ -15,7 +16,7 @@ CONFIDENCE_THRESHOLD = 0.45
 embedder = TextEmbedding(model_name=MODEL_NAME)
 qdrant = QdrantClient(path="./qdrant_db")
 reranker = Ranker(model_name="ms-marco-MiniLM-L-12-v2")
-llm = Groq(api_key=os.getenv("GROQ_API_KEY"), base_url="https://api.groq.com")
+llm = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def run_audit(query: str) -> tuple[AuditVerdict, float]:
     query_vec = next(embedder.embed([query])).tolist()
